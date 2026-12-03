@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, ImageBackground, Image, Pressable } from 'react-native';
+import { StyleSheet, Text, View, ImageBackground, Image, Pressable, SafeAreaView } from 'react-native';
 import { useState } from 'react';
 
 export default function App() {
@@ -7,106 +7,110 @@ export default function App() {
   const [isSecondPressed, setIsSecondPressed] = useState(false);
   const [isThirdPressed, setIsThirdPressed] = useState(false);
   const [isFourthPressed, setIsFourthPressed] = useState(false);
-  const [isFifthPressed, setIsFifthPressed] = useState(false); // New state for orange1.png
+  const [isFifthPressed, setIsFifthPressed] = useState(false);
 
   return (
-    <View style={styles.container}>
-      <ImageBackground
-        source={require('./assets/7.png')}
-        style={styles.background}
-      >
-        <Pressable
-          style={[styles.icon, isFirstPressed && styles.iconPressed]}
-          onPressIn={() => setIsFirstPressed(true)}
-          onPressOut={() => setIsFirstPressed(false)}
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <ImageBackground
+          source={require('./assets/7.png')}
+          style={styles.background}
         >
-          <Image
-            source={require('./assets/icon1.png')}
-            style={styles.image}
-          />
-        </Pressable>
-        <Text style={styles.text}>Popular</Text>
-        <Text style={styles.text2}>See All</Text>
+          <Pressable
+            style={[styles.icon, isFirstPressed && styles.iconPressed]}
+            onPressIn={() => setIsFirstPressed(true)}
+            onPressOut={() => setIsFirstPressed(false)}
+          >
+            <Image
+              source={require('./assets/icon1.png')}
+              style={styles.image}
+            />
+          </Pressable>
+          <Text style={styles.text}>Popular</Text>
+          <Text style={styles.text2}>See All</Text>
 
-        {/* Parent View to hold icons in two rows */}
-        <View style={styles.iconsContainer}>
-          {/* Row for yellow1.png and blue1.png */}
-          <View style={styles.horizontalIconsContainer}>
-            <Pressable
-              style={[styles.secondIcon, isSecondPressed && styles.secondIconPressed]}
-              onPressIn={() => {
-                setIsSecondPressed(true);
-                setIsThirdPressed(false); // Reset the blue icon state
-                setIsFourthPressed(false); // Reset the purple icon state
-                setIsFifthPressed(false); // Reset the orange icon state
-              }}
-              onPressOut={() => setIsSecondPressed(false)}
-            >
-              <Image
-                source={require('./assets/yellow1.png')}
-                style={styles.largeImage}
-              />
-            </Pressable>
+          <View style={styles.iconsContainer}>
+            <View style={styles.horizontalIconsContainer}>
+              <Pressable
+                style={[styles.secondIcon, isSecondPressed && styles.secondIconPressed]}
+                onPressIn={() => {
+                  setIsSecondPressed(true);
+                  setIsThirdPressed(false);
+                  setIsFourthPressed(false);
+                  setIsFifthPressed(false);
+                }}
+                onPressOut={() => setIsSecondPressed(false)}
+              >
+                <Image
+                  source={require('./assets/yellow1.png')}
+                  style={styles.largeImage}
+                />
+              </Pressable>
 
-            <Pressable
-              style={[styles.thirdIcon, isThirdPressed && styles.thirdIconPressed]}
-              onPressIn={() => {
-                setIsThirdPressed(true);
-                setIsSecondPressed(false); // Reset the yellow icon state
-                setIsFourthPressed(false); // Reset the purple icon state
-                setIsFifthPressed(false); // Reset the orange icon state
-              }}
-              onPressOut={() => setIsThirdPressed(false)}
-            >
-              <Image
-                source={require('./assets/blue1.png')}
-                style={styles.largeImageBlue}
-              />
-            </Pressable>
+              <Pressable
+                style={[styles.thirdIcon, isThirdPressed && styles.thirdIconPressed]}
+                onPressIn={() => {
+                  setIsThirdPressed(true);
+                  setIsSecondPressed(false);
+                  setIsFourthPressed(false);
+                  setIsFifthPressed(false);
+                }}
+                onPressOut={() => setIsThirdPressed(false)}
+              >
+                <Image
+                  source={require('./assets/blue1.png')}
+                  style={styles.largeImageBlue}
+                />
+              </Pressable>
+            </View>
+
+            <View style={styles.horizontalIconsContainer}>
+              <Pressable
+                style={[styles.fourthIcon, isFourthPressed && styles.fourthIconPressed]}
+                onPressIn={() => {
+                  setIsFourthPressed(true);
+                  setIsSecondPressed(false);
+                  setIsThirdPressed(false);
+                  setIsFifthPressed(false);
+                }}
+                onPressOut={() => setIsFourthPressed(false)}
+              >
+                <Image
+                  source={require('./assets/purple1.png')}
+                  style={styles.largeImagePurple}
+                />
+              </Pressable>
+
+              <Pressable
+                style={[styles.fifthIcon, isFifthPressed && styles.fifthIconPressed]}
+                onPressIn={() => {
+                  setIsFifthPressed(true);
+                  setIsSecondPressed(false);
+                  setIsThirdPressed(false);
+                  setIsFourthPressed(false);
+                }}
+                onPressOut={() => setIsFifthPressed(false)}
+              >
+                <Image
+                  source={require('./assets/orange1.png')}
+                  style={styles.largeImageOrange}
+                />
+              </Pressable>
+            </View>
           </View>
-
-          {/* Row for purple1.png and orange1.png */}
-          <View style={styles.horizontalIconsContainer}>
-            <Pressable
-              style={[styles.fourthIcon, isFourthPressed && styles.fourthIconPressed]}
-              onPressIn={() => {
-                setIsFourthPressed(true);
-                setIsSecondPressed(false); // Reset the yellow icon state
-                setIsThirdPressed(false); // Reset the blue icon state
-                setIsFifthPressed(false); // Reset the orange icon state
-              }}
-              onPressOut={() => setIsFourthPressed(false)}
-            >
-              <Image
-                source={require('./assets/purple1.png')}
-                style={styles.largeImagePurple}
-              />
-            </Pressable>
-
-            <Pressable
-              style={[styles.fifthIcon, isFifthPressed && styles.fifthIconPressed]}
-              onPressIn={() => {
-                setIsFifthPressed(true);
-                setIsSecondPressed(false); // Reset the yellow icon state
-                setIsThirdPressed(false); // Reset the blue icon state
-                setIsFourthPressed(false); // Reset the purple icon state
-              }}
-              onPressOut={() => setIsFifthPressed(false)}
-            >
-              <Image
-                source={require('./assets/orange1.png')}
-                style={styles.largeImageOrange} // New style for orange image
-              />
-            </Pressable>
-          </View>
-        </View>
-      </ImageBackground>
-      <StatusBar style="auto" />
-    </View>
+        </ImageBackground>
+        <StatusBar style="auto" />
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#ffff', 
+    
+  },
   container: {
     flex: 1,
   },
@@ -114,6 +118,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 37,
+    paddingTop: 20,
   },
   icon: {
     position: 'absolute',
@@ -128,18 +134,18 @@ const styles = StyleSheet.create({
     borderColor: '#5b1879',
   },
   iconsContainer: {
-    flexDirection: 'column', // Change to column layout
-    justifyContent: 'center', // Center the icons
-    alignItems: 'center', // Center vertically
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
     position: 'absolute',
-    top: 530, // Adjust this value to place the container below the "Popular" text
+    top: 530,
     left: 20,
   },
   horizontalIconsContainer: {
-    flexDirection: 'row', // Arrange icons side by side
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 10, // Space between rows
+    marginBottom: 10,
   },
   secondIcon: {
     padding: 2,
@@ -148,17 +154,17 @@ const styles = StyleSheet.create({
   secondIconPressed: {
     borderRadius: 20,
     borderWidth: 3,
-    borderColor: '#FFD700', // Border color when yellow.png is pressed
+    borderColor: '#FFD700',
   },
   thirdIcon: {
     padding: 2,
     borderRadius: 5,
-    marginLeft: 10, // Add margin to separate the icons
+    marginLeft: 10,
   },
   thirdIconPressed: {
     borderRadius: 20,
     borderWidth: 3,
-    borderColor: '#0000FF', // Border color when blue.png is pressed
+    borderColor: '#0000FF',
   },
   fourthIcon: {
     padding: 2,
@@ -167,17 +173,17 @@ const styles = StyleSheet.create({
   fourthIconPressed: {
     borderRadius: 20,
     borderWidth: 3,
-    borderColor: '#800080', // Border color when purple.png is pressed
+    borderColor: '#800080',
   },
-  fifthIcon: { // New style for orange icon
+  fifthIcon: {
     padding: 2,
     borderRadius: 5,
-    marginLeft: 10, // Add margin to separate the icons
+    marginLeft: 10,
   },
-  fifthIconPressed: { // New pressed style for orange icon
+  fifthIconPressed: {
     borderRadius: 20,
     borderWidth: 3,
-    borderColor: '#FFA500', // Border color when orange.png is pressed
+    borderColor: '#FFA500',
   },
   image: {
     width: 50,
@@ -189,7 +195,7 @@ const styles = StyleSheet.create({
     width: 170,
     height: 170,
     resizeMode: 'contain',
-    borderRadius: 10, // Adjust if you want rounded corners
+    borderRadius: 10,
   },
   largeImageBlue: {
     width: 170,
@@ -203,7 +209,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     borderRadius: 10,
   },
-  largeImageOrange: { // New style for orange image
+  largeImageOrange: {
     width: 170,
     height: 170,
     resizeMode: 'contain',
